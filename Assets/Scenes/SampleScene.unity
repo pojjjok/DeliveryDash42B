@@ -717,6 +717,7 @@ MonoBehaviour:
   boostText: {fileID: 2142826974}
   health: 5
   health_text: {fileID: 2115909829}
+  vanSprite: {fileID: 1092391709}
 --- !u!4 &135431094
 Transform:
   m_ObjectHideFlags: 0

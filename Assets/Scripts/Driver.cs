@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using TMPro;
 using System.Security.Cryptography;
 
+
 public class Driver : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 5f;
@@ -12,11 +13,16 @@ public class Driver : MonoBehaviour
     [SerializeField] TMP_Text boostText;
     [SerializeField] int health = 5;
     [SerializeField] TMP_Text health_text;
+    [SerializeField] SpriteRenderer vanSprite;
 
+    void ResetColour()
+    {
+        vanSprite.color = Color.white;
+    }
     void UpdateHealthText()
-{
+    {
     health_text.text = "Health: " + health;
-}
+    }
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Boost"))
@@ -36,10 +42,14 @@ public class Driver : MonoBehaviour
         moveSpeed = regularSpeed;
         boostText.gameObject.SetActive(false);
 
+        vanSprite.color = Color.red;
+        Invoke (nameof(ResetColour), 0.2f); 
+
         if (health > 0)
         {
             health = health - 1;
         } UpdateHealthText();
+
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
